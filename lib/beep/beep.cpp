@@ -1,6 +1,6 @@
 #include "beep.h"
 
-Beep::Beep(int pinBuzzer) : pinBuzzer(pinBuzzer), morse(LEDMorseSender(pinBuzzer, 24.0)){
+Beep::Beep(int pinBuzzer) : pinBuzzer(pinBuzzer), morse(LEDMorseSender(pinBuzzer, 24.0f)){
 
 }
 

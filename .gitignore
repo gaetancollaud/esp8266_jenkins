@@ -1,7 +1,16 @@
+# PlatformIO build output and downloaded libs
+.pio
 .pioenvs
 .piolibdeps
 .clang_complete
 .gcc-flags.json
 
+# Generated from src/*.ino by PlatformIO
+src/*.ino.cpp
+
+# VS Code
+.vscode
+
+# Local config with WiFi credentials
 config/*
 !config/config.h.example

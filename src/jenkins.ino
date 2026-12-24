@@ -9,7 +9,7 @@
 #include <NeoPixelAnimator.h>
 
 #include <ws2812.h>
-#include <OTA.h>
+#include <ota.h>
 #include <jenkins.h>
 #include <beep.h>
 
@@ -34,6 +34,7 @@ Jenkins jenkins(&server, &ledStrip, &beep);
 
 void setup(){
   Serial.begin(115200);
+  Serial.println("\r\nBooting jenkins-status");
   pinMode(BUILTIN_LED, OUTPUT);
   pinMode(PIN_BUZZER, OUTPUT);
   digitalWrite(BUILTIN_LED, HIGH);
@@ -60,6 +61,7 @@ void setup(){
     digitalWrite(BUILTIN_LED, LOW);
   });
 	e2 = WiFi.onStationModeDisconnected([](WiFiEventStationModeDisconnected event_info){
+    Serial.printf("WiFi disconnected, reason %d\r\n", event_info.reason);
     digitalWrite(BUILTIN_LED, HIGH);
   });
 
@@ -83,7 +85,6 @@ void loop(){
   }
   lastLoop = now;
 
-  ArduinoOTA.handle();
   ota.loop();
   ledStrip.loop(dtMs);
   jenkins.loop(dtMs);
