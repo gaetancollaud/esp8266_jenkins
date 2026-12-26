@@ -39,20 +39,28 @@ void WS2812::animate(Animation animation, RgbColor back, RgbColor front){
   }
 }
 
+void WS2812::setBrightness(uint8_t brightness){
+  this->brightness = brightness;
+  if(this->animation==NONE){
+    // FLASH and CIRCLE redraw every loop, NONE must be redrawn here
+    this->animateNone();
+  }
+}
+
 void WS2812::animateNone(){
-  this->strip->ClearTo(this->back);
+  this->strip->ClearTo(this->back.Dim(this->brightness));
   this->strip->Show();
 }
 
 void WS2812::animateFlash(){
   if(this->accTime>10000){
-    this->strip->ClearTo(this->front);
+    this->strip->ClearTo(this->front.Dim(this->brightness));
   }else{
     unsigned long mod = this->accTime % 1000;
     if(mod<500){
-      this->strip->ClearTo(this->back);
+      this->strip->ClearTo(this->back.Dim(this->brightness));
     }else{
-      this->strip->ClearTo(this->front);
+      this->strip->ClearTo(this->front.Dim(this->brightness));
     }
   }
   this->strip->Show();
@@ -60,7 +68,7 @@ void WS2812::animateFlash(){
 
 void WS2812::animateCircle(){
   int pixel = (this->accTime % 1200)/100;
-  this->strip->ClearTo(this->back);
-  this->strip->SetPixelColor(pixel, this->front);
+  this->strip->ClearTo(this->back.Dim(this->brightness));
+  this->strip->SetPixelColor(pixel, this->front.Dim(this->brightness));
   this->strip->Show();
 }

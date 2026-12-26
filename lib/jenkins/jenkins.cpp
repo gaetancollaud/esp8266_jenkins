@@ -29,6 +29,16 @@ void Jenkins::init(){
   //   digitalWrite(pinBuzzer, HIGH);
   //   request->send(200, "text/plain", "ok");
   // });
+  // /brightness?value=0..100 (percent)
+  server->on("/brightness", HTTP_GET, [this](AsyncWebServerRequest *request){
+    if(!request->hasParam("value")){
+      request->send(400, "text/plain", "missing value (0-100)");
+      return;
+    }
+    long percent = constrain(request->getParam("value")->value().toInt(), 0, 100);
+    ledStrip->setBrightness(percent * 255 / 100);
+    request->send(200, "text/plain", "ok");
+  });
   server->on("/off", HTTP_GET, [this](AsyncWebServerRequest *request){
     ledStrip->setColor(RgbColor(0, 0, 0));
     // digitalWrite(pinBuzzer, LOW);

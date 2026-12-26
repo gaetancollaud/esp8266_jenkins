@@ -23,9 +23,13 @@ public:
 
   void animate(Animation animation, RgbColor back, RgbColor front);
 
+  // 0 = off, 255 = full. Scales every color at render time.
+  void setBrightness(uint8_t brightness);
+
 protected:
 
   unsigned long accTime;
+  uint8_t brightness = 255; // ponytail: RAM only, resets on reboot; persist to flash if night reboots happen
 
   Animation animation;
   RgbColor back;
